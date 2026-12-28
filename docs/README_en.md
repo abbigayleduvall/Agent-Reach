@@ -19,10 +19,21 @@
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://github.com/Panniantong/agent-reach/stargazers"><img src="https://img.shields.io/github/stars/Panniantong/agent-reach?style=for-the-badge" alt="GitHub Stars"></a>
+  <a href="https://x.com/iamneopan"><img src="https://img.shields.io/badge/Follow-@iamneopan-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="Follow @iamneopan on X"></a>
 </p>
 
 <p align="center">
-  <a href="#free-local-install">Free Local Install</a> · <a href="https://agent-reach.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_content=nav">Cloud</a> · <a href="../README.md">中文</a>
+  <a href="#free-local-install">Free Local Install</a> · <a href="https://agent-reach.ai/?utm_source=github&amp;utm_medium=readme&amp;utm_content=nav">Cloud</a>
+</p>
+
+<p align="center" dir="ltr">
+  <a href="../README.md">简体中文</a> &ensp;
+  <strong>English</strong> &ensp;
+  <a href="README_ja.md">日本語</a> &ensp;
+  <a href="README_ko.md">한국어</a> &ensp;
+  <a href="README_es.md">Español</a> &ensp;
+  <a href="README_pt-BR.md">Português&nbsp;(Brasil)</a> &ensp;
+  <a href="README_ar.md">العربية</a>
 </p>
 
 <p align="center">
@@ -33,7 +44,7 @@
 
 ## ❤️ Sponsors
 
-> [Want to appear here?](mailto:pnt01@foxmail.com)
+> [Want to appear here?](mailto:neo@agent-reach.ai)
 
 <details>
 <summary>Click to expand</summary>
@@ -229,21 +240,23 @@ Star it so you can find it next time you need it. ⭐
 
 [OpenCLI](https://github.com/jackwener/opencli) · [bili-cli](https://github.com/public-clis/bilibili-cli) · [boss-agent-cli](https://github.com/can4hou6joeng4/boss-agent-cli) · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [Jina Reader](https://github.com/jina-ai/reader) · [Exa](https://exa.ai)
 
-## Contact
+## Contact & Collaboration
 
-- 📧 **Email:** pnt01@foxmail.com
-
-## Collaboration / community group
-
-For collaboration, or to join the community group, add me on WeChat, or join our Discord community:
+- **Questions / Community**: Hit a bug or want a new channel? Open a [GitHub Issue](https://github.com/Panniantong/Agent-Reach/issues). For everyday chat, come hang out in our [Discord community](https://discord.gg/FN6hpGrYKg).
+- **Business / Say Hi**: Reach out on X at [**@iamneopan**](https://x.com/iamneopan), email **neo@agent-reach.ai**, or add me on WeChat (just drop a quick note on what you're working on — if WeChat rate-limits friend requests, email or DM me on X with your WeChat ID and I'll add you):
 
 <p align="center">
   <img src="wechat-group-qr.jpg" width="280" alt="WeChat QR">
   &nbsp;&nbsp;
   <a href="https://discord.gg/FN6hpGrYKg"><img src="https://img.shields.io/badge/Discord-Join%20us-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join the Agent Reach Discord community"></a>
+  &nbsp;&nbsp;
+  <a href="https://x.com/iamneopan"><img src="https://img.shields.io/badge/X-@iamneopan-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="X @iamneopan"></a>
 </p>
 
-> For bug reports and feature requests, please use [GitHub Issues](https://github.com/Panniantong/Agent-Reach/issues) — easier to track.
+## Official Website & Package Disambiguation
+
+- **Only official website & hosted MCP**: [**`https://agent-reach.ai`**](https://agent-reach.ai) is the only official website and remote MCP domain for Agent Reach. Any lookalike domains (such as `agentreach.cfd`, `agentreach.net`, etc.) are unrelated third-party sites — do not enter API keys or make payments on unofficial sites.
+- **PyPI same-name package**: The PyPI package `agent-reach` is a separately maintained, unrelated project — do not install from PyPI via `pip`. To install this project locally, use the official GitHub Release (`uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip`, or see [docs/install.md](install.md)); to connect with zero local setup, use [**`https://agent-reach.ai`**](https://agent-reach.ai).
 
 ## No token or crypto affiliation
 

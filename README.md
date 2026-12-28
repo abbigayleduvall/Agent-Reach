@@ -19,10 +19,21 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-green.svg?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
   <a href="https://github.com/Panniantong/agent-reach/stargazers"><img src="https://img.shields.io/github/stars/Panniantong/agent-reach?style=for-the-badge" alt="GitHub Stars"></a>
+  <a href="https://x.com/iamneopan"><img src="https://img.shields.io/badge/Follow-@iamneopan-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="Follow @iamneopan on X"></a>
 </p>
 
 <p align="center">
-  <a href="#免费本地安装">免费本地安装</a> · <a href="https://agent-reach.ai/?lang=zh&amp;utm_source=github&amp;utm_medium=readme&amp;utm_content=nav">云端版</a> · <a href="docs/README_en.md">English</a>
+  <a href="#免费本地安装">免费本地安装</a> · <a href="https://agent-reach.ai/?lang=zh&amp;utm_source=github&amp;utm_medium=readme&amp;utm_content=nav">云端版</a>
+</p>
+
+<p align="center" dir="ltr">
+  <strong>简体中文</strong> &ensp;
+  <a href="docs/README_en.md">English</a> &ensp;
+  <a href="docs/README_ja.md">日本語</a> &ensp;
+  <a href="docs/README_ko.md">한국어</a> &ensp;
+  <a href="docs/README_es.md">Español</a> &ensp;
+  <a href="docs/README_pt-BR.md">Português&nbsp;(Brasil)</a> &ensp;
+  <a href="docs/README_ar.md">العربية</a>
 </p>
 
 <p align="center">
@@ -33,7 +44,7 @@
 
 ## ❤️赞助商
 
-> [想出现在这里？](mailto:pnt01@foxmail.com)
+> [想出现在这里？](mailto:neo@agent-reach.ai)
 
 <details>
 <summary>点击展开</summary>
@@ -229,21 +240,23 @@ Star 一下，下次需要的时候能找到。⭐
 
 [OpenCLI](https://github.com/jackwener/opencli) · [bili-cli](https://github.com/public-clis/bilibili-cli) · [boss-agent-cli](https://github.com/can4hou6joeng4/boss-agent-cli) · [yt-dlp](https://github.com/yt-dlp/yt-dlp) · [Jina Reader](https://github.com/jina-ai/reader) · [Exa](https://exa.ai)
 
-## 联系
+## 联系与合作
 
-- 📧 **Email:** pnt01@foxmail.com
-
-## 业务合作 / 交流群
-
-有相关合作，或者想加交流群，加我微信，或直接加入 Discord 社区：
+- **使用问题 / 社区交流**：遇到报错或想要新渠道请直接提 [GitHub Issues](https://github.com/Panniantong/Agent-Reach/issues)，日常交流欢迎来 [Discord 社区](https://discord.gg/FN6hpGrYKg)。
+- **业务合作 / 找我聊聊**：欢迎在 X 找我 [**@iamneopan**](https://x.com/iamneopan)、发邮件到 **neo@agent-reach.ai**，或者直接加我微信（加的时候顺手备注下你在做什么就行；要是赶上微信提示添加频繁加不上，发封邮件或 X 私信留个微信号，我加你）：
 
 <p align="center">
   <img src="docs/wechat-group-qr.jpg" width="280" alt="WeChat QR">
   &nbsp;&nbsp;
   <a href="https://discord.gg/FN6hpGrYKg"><img src="https://img.shields.io/badge/Discord-加入社区-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="加入 Agent Reach Discord 社区"></a>
+  &nbsp;&nbsp;
+  <a href="https://x.com/iamneopan"><img src="https://img.shields.io/badge/X-@iamneopan-000000?style=for-the-badge&amp;logo=x&amp;logoColor=white" alt="X @iamneopan"></a>
 </p>
 
-> Bug 反馈和功能请求请用 [GitHub Issues](https://github.com/Panniantong/Agent-Reach/issues)，更容易跟踪。
+## 官方唯一网站与安装说明
+
+- **唯一官网与云端服务**：[**`https://agent-reach.ai`**](https://agent-reach.ai) 是 Agent Reach 唯一的官方网站与远程 MCP 服务域名。任何形似域名（如 `agentreach.cfd`、`agentreach.net` 等）均与本项目无关，请勿在非官方站点输入密钥或付款。
+- **PyPI 同名包提醒**：PyPI 上的同名包 `agent-reach` 是另一位开发者的独立无关项目，请勿通过 `pip` / PyPI 直接安装。本地安装本项目请使用官方 GitHub Release（`uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip`，详见 [docs/install.md](docs/install.md)）；免本地安装直连云端请访问 [**`https://agent-reach.ai`**](https://agent-reach.ai)。
 
 ## 防骗提醒
 
