@@ -4,7 +4,10 @@
 import json
 from urllib.parse import parse_qs, urlsplit
 
+import pytest
+
 from agent_reach.channels.github import GitHubChannel
+from agent_reach.runtime.result import TIMEOUT, ReachError
 
 
 def _comment(i):
@@ -57,17 +60,17 @@ def test_read_returns_every_comment_past_fifty():
 
 
 def test_read_pages_through_comments_and_keeps_the_latest_when_capped():
-    comments = [_comment(i) for i in range(750)]
-    get, calls = _fake_get(_issue(750), comments)
+    comments = [_comment(i) for i in range(1250)]
+    get, calls = _fake_get(_issue(1250), comments)
 
     item = GitHubChannel._read(get, "https://github.com/o/r/issues/1", 10)[0]
 
     comment_calls = [c for c in calls if "/comments" in c]
-    assert len(comment_calls) == 5
-    assert "page=8" in comment_calls[-1]
-    assert "comment 749" in item["text"]
-    assert "comment 299" not in item["text"]
-    assert item["raw"]["comments_shown"] == 450
+    assert len(comment_calls) == 10
+    assert "page=13" in comment_calls[-1]
+    assert "comment 1249" in item["text"]
+    assert "comment 299\n" not in item["text"]
+    assert item["raw"]["comments_shown"] == 950
     assert item["raw"]["comments_truncated"] is True
     assert "300 earlier comments omitted" in item["text"]
 
@@ -80,6 +83,61 @@ def test_read_fetches_a_page_beyond_a_stale_comment_count():
 
     assert "comment 129" in item["text"]
     assert item["raw"]["comments_shown"] == 130
+
+
+def test_read_returns_a_thread_of_a_thousand_comments_in_order():
+    comments = [_comment(i) for i in range(1000)]
+    get, _ = _fake_get(_issue(1000), comments)
+
+    item = GitHubChannel._read(get, "o/r/issues/1", 10)[0]
+
+    shown = [line.rsplit(" ", 1)[1] for line in item["text"].splitlines() if line.startswith("@user")]
+    assert shown == [str(i) for i in range(1000)]
+    assert item["raw"]["comments_truncated"] is False
+
+
+def test_read_keeps_a_comment_that_arrives_on_a_full_last_page():
+    comments = [_comment(i) for i in range(1001)]
+    get, _ = _fake_get(_issue(1000), comments)
+
+    item = GitHubChannel._read(get, "o/r/issues/1", 10)[0]
+
+    assert "comment 1000" in item["text"]
+    assert item["raw"]["comments_shown"] == 1001
+
+
+def test_comment_pages_share_one_time_budget(monkeypatch):
+    """A slow page may use the time that fast pages left, but the total stays bounded."""
+    now = [0.0]
+    monkeypatch.setattr("agent_reach.channels.github.time.monotonic", lambda: now[0])
+    fake, _ = _fake_get(_issue(300), [_comment(i) for i in range(300)])
+    budgets = []
+
+    def get(path, timeout):
+        if "/comments" in path:
+            budgets.append(timeout)
+        now[0] += 2
+        return fake(path, timeout)
+
+    GitHubChannel._read(get, "o/r/issues/1", 30)
+
+    assert budgets == [28, 26, 24, 22]
+
+
+def test_read_times_out_when_the_budget_is_spent(monkeypatch):
+    now = [0.0]
+    monkeypatch.setattr("agent_reach.channels.github.time.monotonic", lambda: now[0])
+    fake, calls = _fake_get(_issue(900), [_comment(i) for i in range(900)])
+
+    def get(path, timeout):
+        now[0] += 4
+        return fake(path, timeout)
+
+    with pytest.raises(ReachError) as err:
+        GitHubChannel._read(get, "o/r/issues/1", 10)
+
+    assert err.value.code == TIMEOUT
+    assert len(calls) == 3
 
 
 def test_read_marks_each_comment_with_its_role_and_time():
