@@ -92,6 +92,9 @@ jobs:
               "agent_reach/skill/references/sessions.md",
               "agent_reach/skill/references/maintenance.md",
               "agent_reach/skill/references/capabilities.md",
+              "agent_reach/skill/references/en/sessions.md",
+              "agent_reach/skill/references/en/maintenance.md",
+              "agent_reach/skill/references/en/capabilities.md",
           ):
               assert path in names, f"{path} missing from wheel"
           assert "agent_reach/channels/xiaoyuzhou.py" in names

@@ -702,6 +702,19 @@ def test_skill_references_follow_the_skill_language(env, monkeypatch, lang):
     assert not (real / "references" / "en").exists()
 
 
+def test_english_locale_installs_no_chinese_guides(env, monkeypatch):
+    for var in ("AGENT_REACH_LANG", "LC_ALL", "LC_MESSAGES"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("LANG", "zh_CN.UTF-8")
+    manage.place_skill()
+    monkeypatch.setenv("LANG", "en_US.UTF-8")
+    manage.place_skill()
+    guides = sorted(manage.skill_dir().rglob("*.md"))
+    assert len(guides) == 4
+    chinese = [g.name for g in guides if re.search(r"[\u4e00-\u9fff]", g.read_text(encoding="utf-8"))]
+    assert chinese == [], "switching to English replaces every Chinese guide"
+
+
 def test_skill_replaces_our_old_copy_but_not_a_foreign_one(env):
     home = home_dir()
     ours = home / ".claude" / "skills" / "agent-reach"
